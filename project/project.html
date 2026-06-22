@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShoeHub</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f5f5f5;
+    color:#333;
+    transition:0.4s;
+}
+
+header{
+    background:#111;
+    color:white;
+    padding:15px 50px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+}
+
+.hero{
+    height:80vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    background:linear-gradient(to right,#111,#444);
+    color:white;
+}
+
+.hero h1{
+    font-size:55px;
+}
+
+.hero p{
+    margin:15px;
+    font-size:20px;
+}
+
+.btn{
+    padding:12px 25px;
+    border:none;
+    background:white;
+    color:black;
+    cursor:pointer;
+    font-weight:bold;
+    border-radius:5px;
+    margin:5px;
+}
+
+.btn:hover{
+    transform:scale(1.05);
+}
+
+.search-section{
+    text-align:center;
+    padding:30px;
+}
+
+.search-section input{
+    padding:10px;
+    width:250px;
+}
+
+.products{
+    padding:40px;
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:25px;
+}
+
+.card{
+    background:white;
+    width:280px;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:15px;
+    text-align:center;
+}
+
+.buy-btn{
+    background:black;
+    color:white;
+    border:none;
+    padding:10px 15px;
+    cursor:pointer;
+    border-radius:5px;
+}
+
+.features{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    padding:40px;
+    flex-wrap:wrap;
+}
+
+.feature{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    width:220px;
+    text-align:center;
+    box-shadow:0 3px 10px rgba(0,0,0,0.15);
+}
+
+footer{
+    background:#111;
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin-top:30px;
+}
+
+.dark{
+    background:#121212;
+    color:white;
+}
+
+.dark .card,
+.dark .feature{
+    background:#222;
+    color:white;
+}
+
+.dark input{
+    background:#333;
+    color:white;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">ShoeHub</div>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#products">Products</a>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+    </nav>
+
+    <button class="btn" onclick="toggleMode()">🌙</button>
+</header>
+
+<section class="hero">
+    <h1>RUN YOUR LIMITS</h1>
+    <p>Discover the latest sports collection</p>
+
+    <button class="btn" onclick="scrollToProducts()">
+        Shop Now
+    </button>
+
+    <h3 id="clock"></h3>
+</section>
+
+<section class="search-section">
+    <h2>Search Products</h2><br>
+
+    <input type="text" id="searchInput" placeholder="Search shoe...">
+
+    <button class="btn" onclick="searchProduct()">
+        Search
+    </button>
+</section>
+
+<section class="products" id="products">
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600">
+        <div class="card-content">
+            <h3>Air Runner</h3>
+            <p>₹4,999</p><br>
+            <button class="buy-btn" onclick="buy('Air Runner')">
+                Buy Now
+            </button>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?w=600">
+        <div class="card-content">
+            <h3>Sport Max</h3>
+            <p>₹5,499</p><br>
+            <button class="buy-btn" onclick="buy('Sport Max')">
+                Buy Now
+            </button>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=600">
+        <div class="card-content">
+            <h3>Street Flex</h3>
+            <p>₹3,999</p><br>
+            <button class="buy-btn" onclick="buy('Street Flex')">
+                Buy Now
+            </button>
+        </div>
+    </div>
+
+</section>
+
+<section class="features">
+
+    <div class="feature">
+        <h3>🚚 Fast Delivery</h3>
+        <p>Quick shipping all over India.</p>
+    </div>
+
+    <div class="feature">
+        <h3>⭐ Premium Quality</h3>
+        <p>Top quality sports shoes.</p>
+    </div>
+
+    <div class="feature">
+        <h3>📞 24/7 Support</h3>
+        <p>Always here to help you.</p>
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 ShoeHub | Web Development Project</p>
+</footer>
+
+<script>
+
+let name = prompt("Enter Your Name:");
+
+if(name){
+    alert("Welcome " + name + " !");
+}
+
+function buy(product){
+    alert(product + " added to cart!");
+}
+
+function toggleMode(){
+    document.body.classList.toggle("dark");
+}
+
+function scrollToProducts(){
+    document.getElementById("products")
+    .scrollIntoView({behavior:"smooth"});
+}
+
+function searchProduct(){
+    let item =
+    document.getElementById("searchInput")
+    .value.toLowerCase();
+
+    if(item==""){
+        alert("Enter a product name");
+    }
+    else{
+        alert("Searching for: " + item);
+    }
+}
+
+function updateClock(){
+    let now = new Date();
+    document.getElementById("clock").innerHTML =
+    now.toLocaleTimeString();
+}
+
+setInterval(updateClock,1000);
+
+</script>
+
+</body>
+</html>
+
